@@ -1,0 +1,6 @@
+# Changelog
+
+## v0.1.0 — 2026-11-28
+- First release as its own add-on (before, part of the Neutze's Pantry download).
+- Cooldowns: hunters (Rapid Fire, Bestial Wrath, Intimidation, Aimed Shot, Scatter Shot, Deterrence; Feign Death and Disengage off by default; Mongoose Bite and Counterattack whenever usable) and shamans (Elemental Mastery, Nature's Swiftness, Stormstrike, Mana Tide Totem; Grounding Totem off by default; Earth Shock while your target casts).
+- New add-on **Neutze's Cooldowns** (needs Glow): your class cooldowns and your race's ability glow golden when ready. Warriors: Bloodrage, Berserker Rage, Death Wish, Recklessness, Sweeping Strikes, Shield Wall, Retaliation, Last Stand (Shield Block, Intimidating and Challenging Shout off by default), Pummel and Shield Bash while your target casts, Overpower, Revenge and Execute whenever usable. Races: Shadowmeld and Elune's Light, Stoneform, Escape Artist, Perception, Blood Fury, Will of the Forsaken, War Stomp, Berserking. By default class cooldowns glow only in combat or with an enemy targeted; race abilities whenever ready. `/np cooldowns` shows what the game says about each spell.

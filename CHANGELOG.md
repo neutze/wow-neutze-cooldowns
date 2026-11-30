@@ -1,6 +1,9 @@
 # Changelog
 
-## v0.1.0 — 2026-11-28
+## v0.1.0 — 2026-11-30
+- Race abilities follow the same "when" setting as class cooldowns (a switch lets them glow always).
+- Aimed Shot and Stormstrike are off by default (they are part of the rotation, not a cooldown); switch them on under Class on the Glow page.
+- Every Neutze add-on now sits in one group and one category (**Neutze's**) in the AddOns list.
 - First release as its own add-on (before, part of the Neutze's Pantry download).
 - Cooldowns: hunters (Rapid Fire, Bestial Wrath, Intimidation, Aimed Shot, Scatter Shot, Deterrence; Feign Death and Disengage off by default; Mongoose Bite and Counterattack whenever usable) and shamans (Elemental Mastery, Nature's Swiftness, Stormstrike, Mana Tide Totem; Grounding Totem off by default; Earth Shock while your target casts).
 - New add-on **Neutze's Cooldowns** (needs Glow): your class cooldowns and your race's ability glow golden when ready. Warriors: Bloodrage, Berserker Rage, Death Wish, Recklessness, Sweeping Strikes, Shield Wall, Retaliation, Last Stand (Shield Block, Intimidating and Challenging Shout off by default), Pummel and Shield Bash while your target casts, Overpower, Revenge and Execute whenever usable. Races: Shadowmeld and Elune's Light, Stoneform, Escape Artist, Perception, Blood Fury, Will of the Forsaken, War Stomp, Berserking. By default class cooldowns glow only in combat or with an enemy targeted; race abilities whenever ready. `/np cooldowns` shows what the game says about each spell.

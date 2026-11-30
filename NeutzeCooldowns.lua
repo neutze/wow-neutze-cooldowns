@@ -20,12 +20,12 @@ local CLASS = {
     { spell = "Overpower", kind = "reactive" }, { spell = "Revenge", kind = "reactive" }, { spell = "Execute", kind = "reactive" },
   },
   HUNTER = {
-    { spell = "Rapid Fire" }, { spell = "Bestial Wrath" }, { spell = "Intimidation" }, { spell = "Aimed Shot" },
+    { spell = "Rapid Fire" }, { spell = "Bestial Wrath" }, { spell = "Intimidation" }, { spell = "Aimed Shot", off = true },
     { spell = "Scatter Shot" }, { spell = "Deterrence" }, { spell = "Feign Death", off = true }, { spell = "Disengage", off = true },
     { spell = "Mongoose Bite", kind = "reactive" }, { spell = "Counterattack", kind = "reactive" },
   },
   SHAMAN = {
-    { spell = "Elemental Mastery" }, { spell = "Nature's Swiftness" }, { spell = "Stormstrike" }, { spell = "Mana Tide Totem" },
+    { spell = "Elemental Mastery" }, { spell = "Nature's Swiftness" }, { spell = "Stormstrike", off = true }, { spell = "Mana Tide Totem" },
     { spell = "Grounding Totem", off = true },
     { spell = "Earth Shock", kind = "interrupt" },
   },
@@ -92,15 +92,15 @@ local function Ready(s)
   return false
 end
 
--- Your race's abilities glow whenever they are ready (Shadowmeld can't even be used in a fight), class cooldowns
--- only when "when" allows it.
+-- Everything follows "when" by default (quiet in town, review 2026-11-29). "Race abilities always" lets your race's
+-- abilities glow whenever they are ready (Shadowmeld can't even be used in a fight).
 local function Check()
   local d, keys = DB(), {}
   nextReady = nil
   if UnitIsDeadOrGhost("player") or UnitOnTaxi("player") then return keys end
   local fight = d.when == "always" or (d.when == "combat" and UnitAffectingCombat("player")) or (d.when == "fight" and Fighting())
   for _, s in ipairs(mine) do
-    if (fight or s.group == "race") and On(s) and Known(s.spell) then
+    if (fight or (s.group == "race" and d.raceAlways)) and On(s) and Known(s.spell) then
       local ok, ready = pcall(Ready, s)          -- the client may hide cooldowns from add-ons: then just no glow
       if ok and ready and (s.kind ~= "interrupt" or TargetCasts()) then keys[#keys + 1] = "spell:" .. s.spell:lower() end
     end
@@ -162,7 +162,7 @@ SEC.custom = function(p, h)
   local intro = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   intro:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 0, -6)
   intro:SetWidth(BF.CONTENT_W()); intro:SetJustifyH("LEFT")
-  intro:SetText("Your class cooldowns and your race's abilities glow golden on your bar when they are ready (race abilities always, class cooldowns as set below). Interrupts (Pummel, Shield Bash, Earth Shock) only while your target casts. Switch single spells on or off on the Glow page, under Race and Class. /np cooldowns shows what the game says about each. Class cooldowns glow:")
+  intro:SetText("Your class cooldowns and your race's abilities glow golden on your bar when they are ready (as set below). Interrupts (Pummel, Shield Bash, Earth Shock) only while your target casts. Switch single spells on or off on the Glow page, under Race and Class. /np cooldowns shows what the game says about each. They glow:")
   local boxes, prev = {}, intro
   for i, w in ipairs(WHEN) do
     local cb = CreateFrame("CheckButton", nil, p, "UIRadioButtonTemplate")
@@ -178,13 +178,21 @@ SEC.custom = function(p, h)
     if BF.Native then BF.Native(cb, fs) end
     boxes[i], prev = cb, cb
   end
+  local rcb = CreateFrame("CheckButton", nil, p, "UICheckButtonTemplate")
+  rcb:SetSize(24, 24); rcb:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", -8, -6)
+  if type(rcb.text) == "table" and rcb.text.SetText then rcb.text:SetText("") end
+  rcb:SetChecked(d.raceAlways and true or false)
+  rcb:SetScript("OnClick", function(self) d.raceAlways = self:GetChecked() and true or false; G.Refresh() end)
+  local rfs = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  rfs:SetPoint("LEFT", rcb, "RIGHT", 2, 0); rfs:SetText("Race abilities (Shadowmeld, Stoneform ...) glow always when ready")
+  if BF.Native then BF.Native(rcb, rfs) end
   local list = {}
   for _, s in ipairs(mine) do list[#list + 1] = s.spell end
   local n = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  n:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", -4, -10)
+  n:SetPoint("TOPLEFT", rcb, "BOTTOMLEFT", 4, -8)
   n:SetWidth(BF.CONTENT_W()); n:SetJustifyH("LEFT")
   n:SetText("|cffa0a0a0For this character (only the ones you have learned glow): " .. table.concat(list, ", ") .. ".|r")
-  SEC.height = 60 + #WHEN * 22 + 40
+  SEC.height = 60 + #WHEN * 22 + 70
   return n
 end
 BF.RegisterSection(SEC)

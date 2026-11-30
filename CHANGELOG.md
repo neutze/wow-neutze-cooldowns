@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.1.0 — 2026-11-30
+- For WoW Forever only: the TOC lists Interface 16001 (Classic Era's 11509 is gone).
 - Race abilities follow the same "when" setting as class cooldowns (a switch lets them glow always).
 - Aimed Shot and Stormstrike are off by default (they are part of the rotation, not a cooldown); switch them on under Class on the Glow page.
 - Every Neutze add-on now sits in one group and one category (**Neutze's**) in the AddOns list.

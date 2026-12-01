@@ -1,4 +1,4 @@
--- Neutze's Cooldowns (warriors, hunters, shamans and every race): with Neutze's Glow, your class cooldowns and your race's ability glow golden on your bar (the
+-- Neutze's Cooldowns (every class and every race): with Neutze's Glow, your class cooldowns and your race's ability glow golden on your bar (the
 -- spell itself or a macro of yours that shows it) when they are ready: learned, off cooldown, and usable (enough
 -- rage, the right stance). Interrupts glow only while your target casts; Overpower, Revenge and Execute whenever
 -- the game lets you use them. By default only in combat or with an enemy targeted, so the bar isn't lit all day.
@@ -32,6 +32,36 @@ local CLASS = {
     { spell = "Elemental Mastery", id = 16166 }, { spell = "Nature's Swiftness", id = 16188 }, { spell = "Stormstrike", id = 17364, off = true }, { spell = "Mana Tide Totem", id = 16190 },
     { spell = "Grounding Totem", id = 8177, off = true },
     { spell = "Earth Shock", id = 8042, kind = "interrupt" },
+  },
+  -- The other classes (spell names of the English client; a spell this character doesn't know never glows).
+  ROGUE = {
+    { spell = "Adrenaline Rush", id = 13750 }, { spell = "Blade Flurry", id = 13877 }, { spell = "Cold Blood", id = 14177 }, { spell = "Preparation", id = 14185 },
+    { spell = "Evasion", id = 5277 }, { spell = "Sprint", id = 2983, off = true }, { spell = "Vanish", id = 1856, off = true }, { spell = "Blind", id = 2094, off = true },
+    { spell = "Kick", id = 1766, kind = "interrupt" }, { spell = "Riposte", id = 14251, kind = "reactive" },
+  },
+  MAGE = {
+    { spell = "Arcane Power", id = 12042 }, { spell = "Presence of Mind", id = 12043 }, { spell = "Combustion", id = 11129 }, { spell = "Cold Snap", id = 12472 },
+    { spell = "Evocation", id = 12051 }, { spell = "Ice Block", id = 11958, off = true }, { spell = "Frost Nova", id = 122, off = true }, { spell = "Blink", id = 1953, off = true },
+    { spell = "Counterspell", id = 2139, kind = "interrupt" },
+  },
+  PRIEST = {
+    { spell = "Power Infusion", id = 10060 }, { spell = "Inner Focus", id = 14751 }, { spell = "Desperate Prayer", id = 13908 },
+    { spell = "Psychic Scream", id = 8122, off = true }, { spell = "Fear Ward", id = 6346, off = true },
+    { spell = "Silence", id = 15487, kind = "interrupt" },
+  },
+  WARLOCK = {
+    { spell = "Amplify Curse", id = 18288 }, { spell = "Fel Domination", id = 18708 }, { spell = "Death Coil", id = 6789, off = true },
+    { spell = "Howl of Terror", id = 5484, off = true }, { spell = "Shadowburn", id = 17877, off = true },
+  },
+  DRUID = {
+    { spell = "Innervate", id = 29166 }, { spell = "Nature's Swiftness", id = 17116 }, { spell = "Barkskin", id = 22812 }, { spell = "Frenzied Regeneration", id = 22842 },
+    { spell = "Enrage", id = 5229, off = true }, { spell = "Dash", id = 1850, off = true }, { spell = "Tranquility", id = 740, off = true },
+    { spell = "Bash", id = 5211, kind = "interrupt" },
+  },
+  PALADIN = {
+    { spell = "Divine Favor", id = 20216 }, { spell = "Lay on Hands", id = 633 }, { spell = "Holy Shield", id = 20925 }, { spell = "Repentance", id = 20066 },
+    { spell = "Divine Shield", id = 642, off = true }, { spell = "Blessing of Protection", id = 1022, off = true }, { spell = "Blessing of Freedom", id = 1044, off = true },
+    { spell = "Hammer of Justice", id = 853, kind = "interrupt" }, { spell = "Hammer of Wrath", id = 24275, kind = "reactive" },
   },
 }
 local RACE = {   -- by the race's file name (UnitRace 2nd value)

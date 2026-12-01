@@ -1,4 +1,4 @@
--- Neutze's Cooldowns (warriors, hunters, shamans and every race): with Neutze's Glow, your class cooldowns and your race's ability glow golden on your bar (the
+-- Neutze's Cooldowns (every class and every race): with Neutze's Glow, your class cooldowns and your race's ability glow golden on your bar (the
 -- spell itself or a macro of yours that shows it) when they are ready: learned, off cooldown, and usable (enough
 -- rage, the right stance). Interrupts glow only while your target casts; Overpower, Revenge and Execute whenever
 -- the game lets you use them. By default only in combat or with an enemy targeted, so the bar isn't lit all day.
@@ -28,6 +28,36 @@ local CLASS = {
     { spell = "Elemental Mastery" }, { spell = "Nature's Swiftness" }, { spell = "Stormstrike", off = true }, { spell = "Mana Tide Totem" },
     { spell = "Grounding Totem", off = true },
     { spell = "Earth Shock", kind = "interrupt" },
+  },
+  -- The other classes (spell names of the English client; a spell this character doesn't know never glows).
+  ROGUE = {
+    { spell = "Adrenaline Rush" }, { spell = "Blade Flurry" }, { spell = "Cold Blood" }, { spell = "Preparation" },
+    { spell = "Evasion" }, { spell = "Sprint", off = true }, { spell = "Vanish", off = true }, { spell = "Blind", off = true },
+    { spell = "Kick", kind = "interrupt" }, { spell = "Riposte", kind = "reactive" },
+  },
+  MAGE = {
+    { spell = "Arcane Power" }, { spell = "Presence of Mind" }, { spell = "Combustion" }, { spell = "Cold Snap" },
+    { spell = "Evocation" }, { spell = "Ice Block", off = true }, { spell = "Frost Nova", off = true }, { spell = "Blink", off = true },
+    { spell = "Counterspell", kind = "interrupt" },
+  },
+  PRIEST = {
+    { spell = "Power Infusion" }, { spell = "Inner Focus" }, { spell = "Desperate Prayer" },
+    { spell = "Psychic Scream", off = true }, { spell = "Fear Ward", off = true },
+    { spell = "Silence", kind = "interrupt" },
+  },
+  WARLOCK = {
+    { spell = "Amplify Curse" }, { spell = "Fel Domination" }, { spell = "Death Coil", off = true },
+    { spell = "Howl of Terror", off = true }, { spell = "Shadowburn", off = true },
+  },
+  DRUID = {
+    { spell = "Innervate" }, { spell = "Nature's Swiftness" }, { spell = "Barkskin" }, { spell = "Frenzied Regeneration" },
+    { spell = "Enrage", off = true }, { spell = "Dash", off = true }, { spell = "Tranquility", off = true },
+    { spell = "Bash", kind = "interrupt" },
+  },
+  PALADIN = {
+    { spell = "Divine Favor" }, { spell = "Lay on Hands" }, { spell = "Holy Shield" }, { spell = "Repentance" },
+    { spell = "Divine Shield", off = true }, { spell = "Blessing of Protection", off = true }, { spell = "Blessing of Freedom", off = true },
+    { spell = "Hammer of Justice", kind = "interrupt" }, { spell = "Hammer of Wrath", kind = "reactive" },
   },
 }
 local RACE = {   -- by the race's file name (UnitRace 2nd value)

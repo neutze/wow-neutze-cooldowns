@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- New: every class. Rogues: Adrenaline Rush, Blade Flurry, Cold Blood, Preparation, Evasion, Kick while your target casts, Riposte when usable. Mages: Arcane Power, Presence of Mind, Combustion, Cold Snap, Evocation, Counterspell. Priests: Power Infusion, Inner Focus, Desperate Prayer, Silence. Warlocks: Amplify Curse, Fel Domination. Druids: Innervate, Nature's Swiftness, Barkskin, Frenzied Regeneration, Bash. Paladins: Divine Favor, Lay on Hands, Holy Shield, Repentance, Hammer of Justice, Hammer of Wrath when usable. Escapes and crowd control (Sprint, Vanish, Ice Block, Divine Shield, ...) have their boxes off by default. Tested in the game on Warrior, Hunter and Shaman only so far; please report anything odd on the other classes.
+
 ## v0.1.1 — 2026-12-01
 - Fixed: code comments cleaned up; nothing changes in the game.
 

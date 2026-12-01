@@ -1,6 +1,6 @@
 # Neutze's Cooldowns
 
-Your class cooldowns and your race's ability glow golden on your bar when they are ready (warriors, hunters, shamans and every race; by default only in combat or with an enemy targeted). Needs Neutze's Core and Glow. /np
+Your class cooldowns and your race's ability glow golden on your bar when they are ready (warriors, hunters, shamans and every race). By default class cooldowns glow only in combat or with an enemy targeted, race abilities whenever they are ready. Each spell has its own box on the Glow page. Needs Neutze's Core and Glow. `/np cooldowns` shows what the game says about each spell, to see why one doesn't glow.
 
 Needs **Neutze's Core** ([wow-neutze-core](https://github.com/neutze/wow-neutze-core)) and **Neutze's Glow** ([wow-neutze-glow](https://github.com/neutze/wow-neutze-glow)).
 
